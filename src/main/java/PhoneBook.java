@@ -1,5 +1,15 @@
+import java.util.*;
+
 public class PhoneBook {
+    private final Map<String, String> nameToPhone = new TreeMap<>();
+    private final Map<String, String> phoneToName = new HashMap<>();
+
     public int add(String name, String phone) {
-        return 0;
+        if (nameToPhone.containsKey(name)) {
+            return nameToPhone.size();
+        }
+        nameToPhone.put(name, phone);
+        phoneToName.put(phone, name);
+        return nameToPhone.size();
     }
 }
