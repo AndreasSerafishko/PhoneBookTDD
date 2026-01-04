@@ -24,4 +24,14 @@ public class PhoneBookTest {
         String phone = phoneBook.findByName("Андрей");
         assertEquals("+79001234567", phone);
     }
+
+    @Test
+    public void testPrintAllNames() {
+        PhoneBook phoneBook = new PhoneBook();
+        phoneBook.add("Елена", "+79111111111");
+        phoneBook.add("Андрей", "+79001234567");
+        phoneBook.add("Дмитрий", "+79222222222");
+        String result = phoneBook.printAllNames();
+        assertEquals("Андрей, Дмитрий, Елена", result);
+    }
 }
