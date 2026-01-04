@@ -22,6 +22,6 @@ public class PhoneBook {
     }
 
     public String printAllNames() {
-        return "";
+        return String.join(", ", nameToPhone.keySet());
     }
 }
